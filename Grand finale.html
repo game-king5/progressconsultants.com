@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Consultants | Home Tutor Provider</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #FF0000;
+            --dark-bg: #000000;
+            --light-grey: #f4f4f4;
+            --white: #ffffff;
+            --accent-yellow: #FFD700;
+            --whatsapp-green: #25D366;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { line-height: 1.6; color: #333; scroll-behavior: smooth; }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 0.5rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { height: 85px; width: auto; object-fit: contain; }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { text-decoration: none; color: #333; font-weight: bold; font-size: 0.9rem; transition: 0.3s; }
+        nav ul li a:hover { color: var(--primary-red); }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center; color: var(--white); padding: 120px 5%; text-align: center;
+        }
+
+        .btn {
+            background: var(--primary-red); color: white; padding: 15px 35px;
+            border: none; border-radius: 5px; cursor: pointer; font-weight: bold;
+            text-decoration: none; display: inline-block; transition: 0.3s;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255,0,0,0.3); }
+
+        /* Call Box */
+        .call-wrapper { background: var(--light-grey); padding: 80px 5%; text-align: center; }
+        .call-container {
+            background: var(--white); padding: 50px; border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1); max-width: 700px; margin: 0 auto;
+            border: 2px solid var(--primary-red);
+        }
+        .phone-link { font-size: 3rem; color: var(--primary-red); text-decoration: none; font-weight: 800; display: block; margin: 20px 0; }
+
+        /* Teacher Box */
+        .teacher-box { background: var(--dark-bg); color: white; padding: 70px 5%; text-align: center; }
+        input[type="tel"], textarea { width: 100%; padding: 14px; border-radius: 6px; border: 1px solid #ddd; font-size: 1rem; }
+
+        /* Success Modal Overlay */
+        #successModal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center;
+            text-align: center; color: white;
+        }
+        .modal-content { background: white; color: #333; padding: 40px; border-radius: 15px; max-width: 400px; margin: 20px; }
+        .modal-content h2 { color: var(--primary-red); margin-bottom: 10px; }
+
+        footer { background: #0a0a0a; color: #fff; text-align: center; padding: 40px; }
+
+        @media (max-width: 768px) { 
+            nav ul { display: none; } 
+            .phone-link { font-size: 2.2rem; }
+            .logo { height: 65px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="successModal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle" style="font-size: 50px; color: #28a745; margin-bottom: 20px;"></i>
+            <h2><b>THANK YOU!</b></h2>
+            <p><b>WE WILL GET BACK TO YOU SOON.</b></p>
+            <button onclick="closeModal()" class="btn" style="margin-top:20px; width:100%;">OK</button>
+        </div>
+    </div>
+
+    <nav>
+        <div style="display:flex; align-items:center;">
+            <img src="https://uploads.onecompiler.io/448x3v9vv/448x4srvs/logo-removebg-preview.png" alt="Progress Consultants Logo" class="logo">
+            <div style="display: flex; flex-direction: column; margin-left: 10px; line-height: 1.1;">
+                <span style="
+                    font-family: 'Montserrat', sans-serif; 
+                    font-weight: 900; 
+                    font-size: 1.8rem; 
+                    letter-spacing: -0.5px; 
+                    color: var(--dark-bg);
+                    text-transform: uppercase;">
+                    PROGRESS
+                </span>
+                <span style="
+                    font-family: 'Montserrat', sans-serif; 
+                    font-weight: 700; 
+                    font-size: 0.8rem; 
+                    letter-spacing: 5px; 
+                    color: var(--primary-red); 
+                    text-transform: uppercase;
+                    margin-top: 2px;">
+                    Consultants
+                </span>
+            </div>
+        </div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#ready-to-begin">For Parents</a></li>
+            <li><a href="#teachers">For Teachers</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="home">
+        <h1 style="font-size: 2.5rem; margin-bottom: 20px;"><b>Your Child’s Progress is Our Greatest Concern.</b></h1>
+        <p style="font-size: 1.2rem; margin-bottom: 30px;"><b>Expert home tutoring solutions for measurable academic growth.</b></p>
+        <a href="#ready-to-begin" class="btn">Start Your Inquiry Now</a>
+    </header>
+
+    <section class="section" id="about" style="padding: 80px 5%; text-align: center;">
+        <h2 style="margin-bottom: 30px; font-size: 2rem;"><b>About Progress Consultants</b></h2>
+        <div style="max-width: 850px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8;">
+            <p><b>At Progress Consultants, we serve as the trusted link between excellence and education. We understand that finding a reliable home tutor is more than just a search—it’s a commitment to your child’s future. Our platform was built to eliminate the stress of finding qualified educators by providing a strictly vetted network of teachers who are as dedicated to your child's progress as you are.</b></p>
+            <br>
+            <p><b>With a focus on integrity and academic growth, we ensure that every placement is handled with professional care. We don’t just provide names; we provide solutions that lead to measurable academic progress.</b></p>
+        </div>
+    </section>
+
+    <div class="call-wrapper" id="ready-to-begin">
+        <div class="call-container">
+            <h2 style="font-size: 2rem;"><b>Ready to Begin?</b></h2>
+            <p><b>Connect with our consultants instantly.</b></p>
+            <a href="tel:7076224966" class="phone-link">7076224966</a>
+            <a href="tel:7076224966" class="btn" style="background: #28a745; width: 100%; max-width: 300px;">
+                <i class="fas fa-phone"></i> Call Now to Discuss
+            </a>
+        </div>
+    </div>
+
+    <section class="teacher-box" id="teachers">
+        <h2 style="font-size: 2rem; margin-bottom: 10px;"><b>Tutor Registration Portal</b></h2>
+        <p><b>Please enter your WhatsApp number to register.</b></p>
+        <div style="max-width: 500px; margin: 30px auto;">
+            <p style="font-size: 0.9rem; color: #FFD700; margin-bottom: 10px;"><b>Please enter "HI" in the WhatsApp chat that opens automatically.</b></p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                <input type="tel" id="teacherPhone" placeholder="Your WhatsApp Number">
+                <button onclick="registerTeacher()" class="btn" style="background: var(--whatsapp-green); width: 100%;">
+                    <i class="fab fa-whatsapp"></i> Register Now
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="response" style="padding: 80px 5%; background: #fff;">
+        <h2 style="text-align:center; margin-bottom: 40px; font-size: 2rem;"><b>Public Response</b></h2>
+        <div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid #eee;">
+            <textarea id="publicMsg" rows="4" placeholder="Share your experience or ask a question..."></textarea>
+            <button onclick="showSimpleSuccess()" class="btn" style="width:100%; background: #333; margin-top: 15px;">Submit Feedback</button>
+        </div>
+    </section>
+
+    <footer>
+        <p><b>&copy; 2025 Progress Consultants | Enquiry: 7076224966</b></p>
+    </footer>
+
+    <script>
+        function registerTeacher() {
+            const phone = document.getElementById('teacherPhone').value;
+            if(phone.trim() === "") { alert("Please enter your number."); return; }
+            document.getElementById('successModal').style.display = 'flex';
+            setTimeout(() => {
+                // Pre-filled with "HI" as requested
+                const url = `https://wa.me/7076224966?text=HI`;
+                window.open(url, '_blank');
+            }, 1500);
+        }
+
+        function showSimpleSuccess() {
+            const msg = document.getElementById('publicMsg').value;
+            if(msg.trim() === "") { alert("Please enter a message."); return; }
+            document.getElementById('successModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
